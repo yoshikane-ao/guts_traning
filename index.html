@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホで文字が小さくならないようにする設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スペルブック</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- ===== 見出し ===== -->
+  <header class="site-header">
+    <p class="ornament">✦ ✧ ✦</p>
+    <h1>📖 スペルブック</h1>
+    <p class="subtitle">単語・プロンプト・関数を「呪文」として書き留める魔導書</p>
+  </header>
+
+  <main class="container">
+    <!-- ===== 呪文を書き込むフォーム ===== -->
+    <section class="panel" id="form-panel">
+      <h2 id="form-title">✒️ 新しい呪文を書き込む</h2>
+
+      <form id="spell-form">
+        <!-- 編集中の呪文のIDを入れておく、見えない入れ物 -->
+        <input type="hidden" id="spell-id">
+
+        <label class="field">
+          <span class="field-name">呪文の名前 <span class="required">必須</span></span>
+          <input type="text" id="spell-name" maxlength="50" placeholder="例：要約の呪文" required>
+        </label>
+
+        <label class="field">
+          <span class="field-name">系統</span>
+          <select id="spell-type">
+            <option value="word">📜 単語</option>
+            <option value="prompt" selected>🔮 プロンプト</option>
+            <option value="function">⚙️ 関数</option>
+            <option value="other">✨ その他</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-name">詠唱（本文） <span class="required">必須</span></span>
+          <textarea id="spell-body" rows="5" placeholder="例：次の文章を、小学生にもわかるように3行で要約してください。" required></textarea>
+        </label>
+
+        <label class="field">
+          <span class="field-name">効果・使い方メモ</span>
+          <textarea id="spell-note" rows="3" placeholder="例：長い記事をざっくり知りたいときに使う"></textarea>
+        </label>
+
+        <div class="form-buttons">
+          <button type="submit" class="btn btn-primary" id="submit-btn">魔導書に記す</button>
+          <button type="button" class="btn btn-ghost" id="cancel-btn" hidden>編集をやめる</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== 呪文の一覧 ===== -->
+    <section class="panel">
+      <h2>📚 記された呪文</h2>
+
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="🔍 名前・本文・メモから探す">
+        <select id="filter-type">
+          <option value="all">すべての系統</option>
+          <option value="word">📜 単語</option>
+          <option value="prompt">🔮 プロンプト</option>
+          <option value="function">⚙️ 関数</option>
+          <option value="other">✨ その他</option>
+        </select>
+      </div>
+
+      <p class="count" id="count"></p>
+      <ul class="spell-list" id="spell-list"></ul>
+      <p class="empty" id="empty-message" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>✧ 呪文はこのブラウザの中にだけ保存されます ✧</p>
+  </footer>
+
+  <!-- 「コピーしました」などを一瞬だけ表示する小さな通知 -->
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <script src="./script.js"></script>
+</body>
+</html>
